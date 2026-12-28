@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillBridge AI — Explainable CV-to-Job Match Analyzer</title>
+  <meta name="description" content="Paste a CV and a job description to get an explainable match score, matched and missing skills, honest bullet suggestions, and interview preparation. Runs entirely in your browser." />
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">SkillBridge AI</p>
+      <h1>See exactly how your CV matches a job — and why.</h1>
+      <p class="lede">
+        Paste your CV and a job description. SkillBridge extracts the skills in both,
+        scores the match with a fully transparent formula, highlights the gaps that
+        matter most, and suggests honest improvements. Everything runs locally in
+        your browser: no account, no uploads, no tracking.
+      </p>
+      <p class="honesty">
+        Honest by design: this is a <strong>rule-based demo</strong> using a curated
+        skill dictionary — not a trained AI model and not a hiring decision.
+        Suggestions never invent experience; bracketed placeholders are yours to verify.
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card" aria-labelledby="input-heading">
+      <h2 id="input-heading">1. Add your texts</h2>
+      <label class="role-label" for="role">Target role title <span>(optional)</span></label>
+      <input id="role" type="text" placeholder="e.g. Junior Full-Stack Developer" autocomplete="off" />
+      <div class="grid-2">
+        <div>
+          <label for="cv">Your CV <span class="count" id="cv-count"></span></label>
+          <textarea id="cv" rows="14" placeholder="Paste your CV text here…"></textarea>
+        </div>
+        <div>
+          <label for="job">Job description <span class="count" id="job-count"></span></label>
+          <textarea id="job" rows="14" placeholder="Paste the job description here…"></textarea>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="analyze" class="primary" type="button">Analyze match</button>
+        <button id="sample" type="button">Load sample data</button>
+        <button id="clear" type="button">Clear</button>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section id="results" hidden aria-live="polite">
+      <div class="card score-card">
+        <div class="score-ring" id="score-ring" role="img" aria-label="Match score">
+          <div class="score-inner"><strong id="score">0</strong><span>/ 100</span></div>
+        </div>
+        <div>
+          <h2 id="band">Match</h2>
+          <p id="advice"></p>
+          <p class="counts" id="counts"></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. How the score is calculated</h2>
+        <div id="breakdown"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Matched skills</h2>
+          <div id="matched" class="chips"></div>
+        </div>
+        <div class="card">
+          <h2>Missing skills, highest priority first</h2>
+          <div id="missing" class="chips"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Skills by category</h2>
+        <div id="categories"></div>
+      </div>
+
+      <div class="card">
+        <h2>3. Tailored bullet suggestions</h2>
+        <p class="muted">Rephrasings of your own lines and evidence prompts for matched skills.
+          Fill every bracket with facts you can prove in an interview — never invent outcomes.</p>
+        <ul id="bullets" class="plain-list"></ul>
+      </div>
+
+      <div class="card">
+        <h2>4. Interview preparation</h2>
+        <ul id="questions" class="plain-list"></ul>
+      </div>
+
+      <div class="card">
+        <h2>5. Copyable report</h2>
+        <textarea id="report" rows="16" readonly aria-label="Match report in Markdown"></textarea>
+        <div class="actions">
+          <button id="copy" class="primary" type="button">Copy report</button>
+          <button id="download" type="button">Download .md</button>
+          <span id="copied" class="muted" hidden>Copied.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>SkillBridge AI — a transparent, rule-based portfolio project.
+      Scores reflect dictionary skill matching only. Always tailor honestly.</p>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
